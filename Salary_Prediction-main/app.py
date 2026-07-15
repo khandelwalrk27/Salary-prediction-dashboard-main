@@ -21,9 +21,12 @@ Modern interactive dashboard for salary prediction and analytics.
 st.title("💸 Salary Predictor Dashboard")
 st.markdown("Use this tool to explore, filter, and predict salaries based on real-world data. Download results for further use!")
 
+from pathlib import Path
+
 @st.cache_data
 def load_data():
-    df = pd.read_csv("Salary_Data.csv")
+    BASE_DIR = Path(__file__).parent
+    df = pd.read_csv(BASE_DIR / "Salary_Data.csv")
     return df
 
 df = load_data()
